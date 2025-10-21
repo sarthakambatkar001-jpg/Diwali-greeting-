@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diwali Interactive Greeting</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  }
+  #container {
+    text-align: center;
+    color: #fff;
+    animation: fadeIn 2s ease forwards;
+  }
+  h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #ff7e5f;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  button:hover {
+    transform: scale(1.1);
+    background: #ffe4b5;
+    color: #ff4500;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-50px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  /* Next screen animation */
+  #nextScreen {
+    display: none;
+    text-align: center;
+    animation: slideUp 1s ease forwards;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  /* Fireworks/crackers */
+  .firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: yellow;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: explode 1s ease forwards;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(1) translate(0,0); opacity:1; }
+    100% {
+      transform: scale(0.5) translate(var(--x), var(--y));
+      opacity: 0;
+    }
+  }
+
+  .quote {
+    font-size: 1.3rem;
+    margin: 15px 0;
+    opacity: 0;
+    animation: fadeQuote 1s ease forwards;
+  }
+
+  @keyframes fadeQuote {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+</style>
+</head>
+<body>
+
+<div id="container">
+  <h1>Hello Friends! 🎆</h1>
+  <p>This is a special greeting from <strong>Sarthak Ambatkar</strong></p>
+  <button onclick="nextScreen()">Click to Celebrate 🎉</button>
+</div>
+
+<div id="nextScreen">
+  <h1>Happy Diwali! 🪔</h1>
+  <div id="quotes"></div>
+  <button onclick="generateFireworks()">Click for Fireworks 🎇</button>
+</div>
+
+<script>
+  const quotes = [
+    "May this Diwali bring joy, prosperity, and happiness!",
+    "Light over darkness, knowledge over ignorance, happiness over sorrow.",
+    "Wishing you a Diwali full of sweet moments and memories to cherish forever!",
+    "May your life sparkle with happiness and glimmer with good fortune!"
+  ];
+
+  function nextScreen() {
+    document.getElementById('container').style.display = 'none';
+    const next = document.getElementById('nextScreen');
+    next.style.display = 'block';
+    showQuotes();
+  }
+
+  function showQuotes() {
+    const quotesDiv = document.getElementById('quotes');
+    quotes.forEach((quote, i) => {
+      setTimeout(() => {
+        const p = document.createElement('p');
+        p.textContent = quote;
+        p.classList.add('quote');
+        quotesDiv.appendChild(p);
+      }, i * 1500);
+    });
+  }
+
+  function generateFireworks() {
+    for(let i=0; i<30; i++) {
+      const firework = document.createElement('div');
+      firework.classList.add('firework');
+      const x = (Math.random() - 0.5) * 200 + "px";
+      const y = (Math.random() - 0.5) * 200 + "px";
+      firework.style.setProperty('--x', x);
+      firework.style.setProperty('--y', y);
+      firework.style.top = window.innerHeight/2 + "px";
+      firework.style.left = window.innerWidth/2 + "px";
+      document.body.appendChild(firework);
+      setTimeout(() => firework.remove(), 1000);
+    }
+  }
+</script>
+
+</body>
+</html>
